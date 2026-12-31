@@ -1,0 +1,26 @@
+{{- if eq .chezmoi.os "windows" -}}
+# hash: {{ include "scripts/KoImeHangul.cs" | sha256sum }}
+
+$dir = Join-Path $HOME "scripts"
+$src = Join-Path $dir "KoImeHangul.cs"
+$exe = Join-Path $dir "KoImeHangul.exe"
+
+# 실행 중이면 파일 잠금 방지를 위해 먼저 종료
+Stop-Process -Name "KoImeHangul" -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 200
+
+# 컴파일
+& "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:"$exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll "$src"
+
+if ($LASTEXITCODE -eq 0) {
+    # 시작프로그램 바로가기 생성
+    $startupLnk = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\KoImeHangul.lnk"
+    $ws = New-Object -ComObject WScript.Shell
+    $sc = $ws.CreateShortcut($startupLnk)
+    $sc.TargetPath = $exe
+    $sc.Save()
+
+    # 빌드 후 바로 실행
+    Start-Process -FilePath $exe
+}
+{{- end -}}

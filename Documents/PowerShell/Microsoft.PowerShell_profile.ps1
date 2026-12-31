@@ -1,0 +1,13 @@
+﻿function agg {
+    agy --dangerously-skip-permissions @args
+}
+
+Set-Alias -Name cz -Value chezmoi
+Set-Alias -Name nd -Value neovide
+Set-Alias -Name lz -Value lazygit
+
+Invoke-Expression (& { (zoxide init powershell | Out-String) })
+
+# Ctrl+P / Ctrl+N 으로 이전/다음 명령어 히스토리 탐색
+Set-PSReadLineKeyHandler -Key "Ctrl+p" -Function PreviousHistory
+Set-PSReadLineKeyHandler -Key "Ctrl+n" -Function NextHistory
