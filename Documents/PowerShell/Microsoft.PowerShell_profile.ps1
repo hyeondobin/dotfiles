@@ -11,3 +11,9 @@ Invoke-Expression (& { (zoxide init powershell | Out-String) })
 # Ctrl+P / Ctrl+N 으로 이전/다음 명령어 히스토리 탐색
 Set-PSReadLineKeyHandler -Key "Ctrl+p" -Function PreviousHistory
 Set-PSReadLineKeyHandler -Key "Ctrl+n" -Function NextHistory
+
+# Ctrl+D 로 종료
+Set-PSReadLineKeyHandler -Key "Ctrl+d" -Function DeleteCharOrExit
+
+# Ctrl+f 로 한글자 다음 움직여서 제안 수락
+Set-PSReadLineKeyHandler -Key "Ctrl+f" -Function ForwardChar
