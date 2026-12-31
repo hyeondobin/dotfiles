@@ -1,0 +1,15 @@
+{{- if eq .chezmoi.os "windows" }}
+pager = ""
+
+[cd]
+    command = "pwsh"
+    args = ["-NoLogo"]
+
+[edit]  
+    command = "neovide"
+    args = ["--no-fork"]
+
+[merge]
+    command = "neovide"
+    args = ["--no-fork", "--no-tabs", "{{ "{{" }} .Destination {{ "}}" }}", "{{ "{{" }} .Source {{ "}}" }}", "{{ "{{" }} .Target {{ "}}" }}", "--", "-d"]
+{{- end }}
