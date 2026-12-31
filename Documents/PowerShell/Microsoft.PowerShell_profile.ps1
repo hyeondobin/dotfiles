@@ -2,7 +2,14 @@
     agy --dangerously-skip-permissions @args
 }
 
-Set-Alias -Name cz -Value chezmoi
+function cz {
+        $sub = if ($args.Count -gt 0) { $args[0] } else { $null }
+        $rest = if ($args.Count -gt 1) { $args[1..($args.Count -1)] } else { @() }
+        switch ($sub) {
+            "st" { chezmoi status @rest }
+            Default { chezmoi @args }
+        }
+    }
 Set-Alias -Name nd -Value neovide
 Set-Alias -Name lz -Value lazygit
 
